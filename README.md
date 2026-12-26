@@ -35,6 +35,7 @@ assets/js/site.js       motion, filters, menu, quote form
 assets/vendor/lenis.min.js   smooth scrolling (Lenis 1.3.26, MIT)
 assets/fonts/           self-hosted Archivo + Martian Mono (variable, woff2)
 assets/img/             logo (SVG + PNG), photos in AVIF / WebP / JPEG at two widths, paper textures
+assets/video/           brand reel (MP4, 1080×1920, 15 s, with sound) and its poster frame
 og-image.jpg            social preview image (1200×630)
 favicon.svg, favicon-48.png, apple-touch-icon.png
 ```
@@ -44,6 +45,8 @@ favicon.svg, favicon-48.png, apple-touch-icon.png
 - **Copy and products:** edit `index.html` directly. The spec sheet is a plain `<table>`; each row's `data-fam` (`pouches`, `bags`, `labels`, `boxes`) drives the filter buttons.
 - **Colours and fonts:** the `:root` tokens at the top of `assets/css/site.css`.
 - **Factory location:** the map at the bottom of the contact section is a Google Maps embed centred on 17.979812, 73.894937 (Plus code 7J9MXVHV+WX). It links to the business listing https://maps.app.goo.gl/EcNxVTeJdNXpfmDH7. Coordinates also appear in the structured data in `<head>`.
+- **Contact email:** `sales@ssvprintpack.com` appears in the contact section, the footer and the structured data in `<head>`. It is separate from `QUOTE_EMAIL`, the inbox the quote form delivers to.
+- **Brand reel:** the video in the Process section. To change it, replace `assets/video/ssv-brand-reel.mp4` and its poster `ssv-brand-reel-poster.jpg`; it loads only when a visitor presses play.
 - **Quote form:** settings at the top of `assets/js/site.js`. Visitors choose **Email the docket**, which posts in the background through [FormSubmit](https://formsubmit.co) to `QUOTE_EMAIL` (the visitor's email, if given, becomes the Reply-To), or **WhatsApp instead**, which opens a prefilled chat to `WHATSAPP_NUMBER`. A hidden honeypot field filters out bots. If email delivery fails, the form offers WhatsApp or a phone call.
 
 ## Motion and accessibility
@@ -56,9 +59,8 @@ Motion is progressive enhancement, layered by classes on `<html>`:
 | `motion` | …and the visitor has not asked for reduced motion |
 | `is-ready` | fonts have loaded, so the hero intro plays |
 | `io` | scroll reveals are armed |
-| `pin` | the pinned "scroll-to-fold" carton scene is armed |
 
-Without JavaScript, or with *reduce motion* switched on, every section renders in its finished state, with no hidden content and no pinning or smooth scrolling. The page has a skip link, labelled form fields, a real data table and visible focus states.
+Without JavaScript, or with *reduce motion* switched on, every section renders in its finished state, with no hidden content and no smooth scrolling. The brand reel then keeps the browser's own video controls instead of the custom play button. The page has a skip link, labelled form fields, a real data table and visible focus states.
 
 ## Before launch
 
